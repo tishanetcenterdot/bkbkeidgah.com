@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>বড়াই কান্দি বাজার কেন্দ্রীয় ঈদগাহ</title>
+<style>
+:root{--g:#126b45;--gd:#073e2b;--mint:#eaf5ee;--gold:#d7ad4b;--ink:#17372a;--muted:#64776c;--paper:#fff;--bg:#f3f7f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif}
+header{color:white;background:linear-gradient(115deg,#063d2aee,#13764fe8),url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1800&q=85') center/cover;padding:48px 18px 42px;text-align:center}
+header .tag{display:inline-block;border:1px solid #ffffff80;border-radius:30px;padding:6px 14px;font-size:13px;margin-bottom:13px}
+header h1{font-size:clamp(25px,5vw,42px);margin:0 0 10px}header p{margin:0;color:#e5f4e9}
+nav{display:flex;gap:8px;overflow:auto;padding:11px 14px;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #1232}
+nav a{white-space:nowrap;text-decoration:none;color:var(--gd);background:var(--mint);padding:9px 13px;border-radius:20px;font-size:14px}
+main{max-width:1180px;margin:22px auto;padding:0 14px}.intro,.panel,.stat{background:var(--paper);border-radius:14px;box-shadow:0 3px 14px #18372a12}
+.intro{padding:20px;border-left:5px solid var(--gold);line-height:1.8}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:16px 0}
+.stat{padding:16px}.stat small{color:var(--muted)}.value{font-size:24px;color:var(--g);font-weight:800;margin-top:5px}
+.panel{padding:19px;margin:18px 0;scroll-margin-top:75px}.panel h2{margin:0 0 14px;color:var(--gd);font-size:21px}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-bottom:12px}
+.area-filter{align-items:center;max-width:380px;margin-top:14px}.area-filter label{font-weight:700;color:var(--gd)}
+input,select,button{font:inherit;border:1px solid #cad9ce;border-radius:8px;padding:10px;min-width:0}
+input,select{background:#fff;color:var(--ink)}button{border:0;background:var(--g);color:#fff;cursor:pointer}button:hover{filter:brightness(.94)}button.gray{background:#64766c}button.red{background:#a63e38}button.gold{background:#9a731b}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.tablewrap{overflow:auto;border:1px solid #e3ebe5;border-radius:9px}
+table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:10px 9px;border-bottom:1px solid #e7eee9;text-align:left;font-size:13px;white-space:nowrap}th{background:#edf5ef;color:var(--gd)}td.num{text-align:right;font-variant-numeric:tabular-nums}
+.empty{text-align:center;color:#7a8980;padding:20px}.hint{font-size:13px;color:var(--muted);line-height:1.7}.pill{font-size:12px;background:#edf5ef;color:var(--g);padding:4px 8px;border-radius:20px}
+footer{text-align:center;padding:25px;color:var(--muted)}
+ tfoot td{font-weight:800;background:var(--mint);border-top:2px solid #b8d3c0}
+@media(max-width:600px){.panel{padding:13px}.intro{padding:15px}}
+@media print{nav,.formgrid,.actions,.hint,.no-print,button{display:none!important}body{background:white}.panel,.stat,.intro{box-shadow:none;border:1px solid #ddd;break-inside:avoid}main{max-width:none}.tablewrap{overflow:visible}table{min-width:0;width:100%}th,td{font-size:10px;padding:5px;white-space:normal}header{background:#126b45!important;padding:18px}body.printing main>*:not([data-print-target]){display:none!important}body.printing main>[data-print-target]{display:block!important}body.printing main>[data-print-target] .tablewrap{overflow:visible}body.printing main>[data-print-target] table{width:100%;min-width:0}}
+</style></head>
+<body>
+<div id="loginScreen" style="position:fixed;inset:0;background:linear-gradient(135deg,#073e2b,#16764e);z-index:20;display:flex;align-items:center;justify-content:center;padding:18px">
+ <div style="background:white;padding:25px;border-radius:15px;width:min(420px,100%);box-shadow:0 12px 40px #0004">
+  <h2 style="color:#073e2b;margin-top:0">অ্যাডমিন লগইন</h2>
+  <p id="loginHelp" style="color:#64776c;font-size:14px">প্রথমবার ব্যবহারের জন্য একটি অ্যাডমিন পাসওয়ার্ড তৈরি করুন।</p>
+  <input id="adminUser" type="text" autocomplete="username" placeholder="ইউজার আইডি" style="width:100%;margin:7px 0">
+  <input id="adminPassword" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড" style="width:100%;margin:7px 0">
+  <input id="adminPassword2" type="password" autocomplete="new-password" placeholder="পাসওয়ার্ড নিশ্চিত করুন" style="width:100%;margin:7px 0">
+  <input id="adminRecovery" type="text" placeholder="রিকভারি কোড (পাসওয়ার্ড ভুলে গেলে)" style="width:100%;margin:7px 0">
+  <button id="loginButton" onclick="loginOrSetup()" style="width:100%;margin-top:8px">অ্যাকাউন্ট তৈরি করুন</button>
+  <button id="forgotButton" class="gray" onclick="showResetMode()" style="width:100%;margin-top:8px">পাসওয়ার্ড ভুলে গেছেন?</button>
+  <p style="font-size:12px;color:#9a5c21;line-height:1.6">ডেমো লগইন: এই ফাইলের স্থানীয় সুরক্ষা মাত্র। অনলাইনে প্রকৃত নিরাপত্তার জন্য সার্ভারভিত্তিক লগইন প্রয়োজন।</p>
+ </div>
+</div>
+<header>
+<div class="tag">ঐক্য • সহযোগিতা • স্বচ্ছতা</div>
+<h1>বড়াই কান্দি বাজার কেন্দ্রীয় ঈদগাহ</h1>
+<p>পরিচালনা কমিটি, অনুদান, ব্যাংক জমা এবং আয়-ব্যয়ের হিসাব</p>
+</header>
+<div class="no-print" style="max-width:1180px;margin:12px auto 0;padding:0 14px;display:flex;justify-content:flex-end;gap:8px">
+<button class="gray" onclick="logout()">লগআউট</button>
+</div>
+<nav>
+<a href="#home">হোম</a><a href="#committee">কমিটি</a><a href="#advisors">উপদেষ্টা পরিষদ</a><a href="#land">জমি দাতা</a><a href="#khatib">খতিব/ইমাম</a><a href="#employees">কর্মচারী</a><a href="#general">সাধারণ দাতা</a><a href="#life">আজীবন দাতা</a><a href="#bank">ব্যাংক জমা</a><a href="#accounts">আয়-ব্যয়</a>
+</nav>
+<main id="home">
+<div class="intro"><b>আসসালামু আলাইকুম</b><br>বড়াই কান্দি বাজার কেন্দ্রীয় ঈদগাহের সকল কার্যক্রম, দাতা সদস্যদের অনুদান এবং আর্থিক হিসাব স্বচ্ছভাবে সংরক্ষণ ও প্রকাশের জন্য এই ওয়েবসাইট। তথ্য হালনাগাদ রাখুন এবং প্রয়োজন অনুযায়ী প্রিন্ট করুন।</div>
+<div class="stats">
+<div class="stat"><small>কমিটির সদস্য</small><div class="value" id="sCommittee">০</div></div><div class="stat"><small>উপদেষ্টা পরিষদ</small><div class="value" id="sAdvisors">০</div></div><div class="stat"><small>জমি দাতা</small><div class="value" id="sLand">০</div></div>
+<div class="stat"><small>সাধারণ দাতা সদস্য</small><div class="value" id="sGeneral">০</div></div>
+<div class="stat"><small>সাধারণ দাতার মোট আদায়</small><div class="value" id="sGeneralCollected">৳০</div></div>
+<div class="stat"><small>সাধারণ দাতার মোট বাকী</small><div class="value" id="sGeneralDue">৳০</div></div>
+<div class="stat"><small>আজীবন দাতা সদস্য</small><div class="value" id="sLife">০</div></div>
+<div class="stat"><small>আজীবন দাতার মোট আদায়</small><div class="value" id="sLifeCollected">৳০</div></div>
+<div class="stat"><small>আজীবন দাতার মোট বাকী</small><div class="value" id="sLifeDue">৳০</div></div>
+<div class="stat"><small>ব্যাংকে মোট জমা</small><div class="value" id="sBank">৳০</div></div>
+<div class="stat"><small>মোট আয়</small><div class="value" id="sIncome">৳০</div></div>
+<div class="stat"><small>মোট ব্যয়</small><div class="value" id="sExpense">৳০</div></div>
+<div class="stat"><small>বর্তমান ক্যাশ</small><div class="value" id="sBalance">৳০</div></div>
+<div class="stat"><small>মোট প্রতিশ্রুত দান</small><div class="value" id="sPromise">৳০</div></div>
+<div class="stat"><small>মোট আদায়</small><div class="value" id="sCollected">৳০</div></div>
+<div class="stat"><small>মোট বাকি</small><div class="value" id="sDue">৳০</div></div>
+</div>
+
+<section class="panel" id="committee">
+<h2>পরিচালনা কমিটির তালিকা</h2>
+<div class="formgrid">
+<input id="cmName" placeholder="নাম"><input id="cmFather" placeholder="পিতার নাম"><input id="cmAddress" placeholder="ঠিকানা"><input id="cmRole" placeholder="পদবি"><input id="cmPhone" placeholder="মোবাইল নম্বর"><label style="font-size:13px">ছবি আপলোড <input id="cmPhoto" type="file" accept="image/*"></label>
+</div><div class="actions"><button onclick="saveCommittee()">কমিটির সদস্য যোগ করুন</button><button class="gray" onclick="printSection('committee')">প্রিন্ট</button></div>
+<div class="tablewrap"><table><thead><tr><th>ক্রমিক নং</th><th>নাম</th><th>পিতার নাম</th><th>ঠিকানা</th><th>পদবি</th><th>মোবাইল</th><th>ছবি</th><th class="no-print">কাজ</th></tr></thead><tbody id="committeeRows"></tbody></table></div>
+</section>
+
+<section class="panel" id="advisors">
+<h2>উপদেষ্টা পরিষদের তালিকা</h2>
+<div class="formgrid"><input id="adName" placeholder="নাম"><input id="adFather" placeholder="পিতার নাম"><input id="adAddress" placeholder="ঠিকানা"><input id="adRole" placeholder="পদবি"><input id="adPhone" placeholder="মোবাইল নম্বর"></div>
+<div class="actions"><button onclick="savePerson('advisors','ad')">উপদেষ্টা যোগ করুন</button><button class="gray" onclick="printSection('advisors')">প্রিন্ট</button></div>
+<div class="tablewrap"><table><thead><tr><th>ক্রমিক নং</th><th>নাম</th><th>পিতার নাম</th><th>ঠিকানা</th><th>পদবি</th><th>মোবাইল</th><th class="no-print">কাজ</th></tr></thead><tbody id="advisorsRows"></tbody></table></div>
+</section>
+
+<section class="panel" id="land">
+<h2>জমি দাতাগণের তালিকা</h2>
+<div class="formgrid"><input id="landName" placeholder="জমি দাতার নাম"><input id="landFather" placeholder="পিতার নাম"><input id="landAddress" placeholder="ঠিকানা"><input id="landAmount" placeholder="জমির পরিমাণ"><input id="landComment" placeholder="মন্তব্য"></div>
+<div class="actions"><button onclick="saveLand()">জমি দাতা যোগ করুন</button><button class="gray" onclick="printSection('land')">প্রিন্ট</button></div>
+<div class="tablewrap"><table><thead><tr><th>ক্রমিক নং</th><th>জমি দাতার নাম</th><th>পিতার নাম</th><th>ঠিকানা</th><th>জমির পরিমাণ</th><th>মন্তব্য</th><th class="no-print">কাজ</th></tr></thead><tbody id="landRows"></tbody></table></div>
+</section>
+
+<section class="panel" id="khatib">
+<h2>খতিব/ইমাম তালিকা</h2>
+<div class="formgrid">
+<input id="stName" placeholder="নাম">
+<input id="stFather" placeholder="পিতার নাম">
+<input id="stAddress" placeholder="ঠিকানা">
+<input id="stPhone" placeholder="মোবাইল নং">
+<input id="stRole" placeholder="পদবী">
+<label style="font-size:13px">ছবি আপলোড <input id="stPhoto" type="file" accept="image/*"></label>
+<label style="font-size:13px">যোগদানের তারিখ <input id="stJoinDate" type="date"></label>
+<input id="stAllowance" type="number" min="0" placeholder="সম্মানি ভাতা পরিমাণ">
+<input id="stPaid" type="number" min="0" placeholder="পরিশোধ">
+<input id="stDate" type="date" aria-label="তারিখ">
+<input id="stComment" placeholder="মন্তব্য">
+</div>
+<div class="actions"><button onclick="saveStaff('khatib')">খতিব যোগ করুন</button><button class="gray" onclick="printSection('khatib')">প্রিন্ট</button></div>
+<div class="tablewrap"><table><thead><tr><th>ক্রমিক নং</th><th>ছবি</th><th>নাম</th><th>পিতার নাম</th><th>ঠিকানা</th><th>মোবাইল নং</th><th>পদবী</th><th>যোগদানের তারিখ</th><th>সম্মানি ভাতা পরিমাণ</th><th>পরিশোধ</th><th>বাকী</th><th>তারিখ</th><th>মন্তব্য</th><th class="no-print">কাজ</th></tr></thead><tbody id="khatibRows"></tbody><tfoot id="khatibTotals"></tfoot></table></div>
+</section>
+
+<section class="panel" id="employees">
+<h2>কর্মচারী তালিকা</h2>
+<div class="formgrid">
+<input id="empName" placeholder="নাম">
+<input id="empFather" placeholder="পিতার নাম">
+<input id="empAddress" placeholder="ঠিকানা">
+<input id="empPhone" placeholder="মোবাইল নং">
+<input id="empRole" placeholder="পদবী">
+<label style="font-size:13px">ছবি আপলোড <input id="empPhoto" type="file" accept="image/*"></label>
+<label style="font-size:13px">যোগদানের তারিখ <input id="empJoinDate" type="date"></label>
+<input id="empAllowance" type="number" min="0" placeholder="সম্মানি ভাতা পরিমাণ">
+<input id="empPaid" type="number" min="0" placeholder="পরিশোধ">
+<input id="empDate" type="date" aria-label="তারিখ">
+<input id="empComment" placeholder="মন্তব্য">
+</div>
+<div class="actions"><button onclick="saveStaff('employees')">কর্মচারী যোগ করুন</button><button class="gray" onclick="printSection('employees')">প্রিন্ট</button></div>
+<div class="tablewrap"><table><thead><tr><th>ক্রমিক নং</th><th>ছবি</th><th>নাম</th><th>পিতার নাম</th><th>ঠিকানা</th><th>মোবাইল নং</th><th>পদবী</th><th>যোগদানের তারিখ</th><th>সম্মানি ভাতা পরিমাণ</th><th>পরিশোধ</th><th>বাকী</th><th>তারিখ</th><th>মন্তব্য</th><th class="no-print">কাজ</th></tr></thead><tbody id="employeesRows"></tbody><tfoot id="employeesTotals"></tfoot></table></div>
+</section>
+
+<section class="panel" id="general">
+<h2>সাধারণ দাতাগণের তালিকা</h2>
+<div class="formgrid"><input id="gName" placeholder="দাতার নাম"><input id="gFather" placeholder="পিতার নাম"><input id="gAddress" placeholder="ঠিকানা"><input id="gArea" placeholder="এলাকার নাম"><input id="gPromise" type="number" min="0" placeholder="দানের পরিমাণ"><input id="gPaid" type="number" min="0" placeholder="আদায়"><input id="gDate" type="date" aria-label="তারিখ"><input id="gCollector" placeholder="আদায়কারীর নাম"></div>
+<div class="actions"><button onclick="saveDonor('general')">দাতা যোগ করুন</button><button class="gold" onclick="showCollectorSummary('general')">একই আদায়কারী দেখুন</button><button class="gray" onclick="printCollector('general')">আদায়কারী অনুযায়ী প্রিন্ট</button><button class="gray" onclick="printSection('general')">প্রিন্ট</button></div>
+<div class="formgrid area-filter no-print"><label for="generalAreaFilter">এলাকার নাম</label><select id="generalAreaFilter" onchange="renderRows('general','generalRows')"><option value="">সকল এলাকা</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>ক্রমিক নং</th><th>দাতার নাম</th><th>পিতার নাম</th><th>দানের পরিমাণ</th><th>আদায়</th><th>বাকী</th><th>স্থিতি</th><th>আদায়কারী</th><th class="no-print">কাজ</th></tr></thead><tbody id="generalRows"></tbody><tfoot id="generalTotals"></tfoot></table></div>
+</section>
+
+<section class="panel" id="life">
+<h2>আজীবন দাতাগণের তালিকা</h2>
+<div class="formgrid"><input id="lName" placeholder="দাতার নাম"><input id="lFather" placeholder="পিতার নাম"><input id="lArea" placeholder="এলাকার নাম"><input id="lPromise" type="number" min="0" placeholder="দানের পরিমাণ"><input id="lPaid" type="number" min="0" placeholder="আদায়"><input id="lDate" type="date" aria-label="তারিখ"><input id="lCollector" placeholder="আদায়কারীর নাম"></div>
+<div class="actions"><button onclick="saveDonor('life')">আজীবন দাতা যোগ করুন</button><button class="gold" onclick="showCollectorSummary('life')">একই আদায়কারী দেখুন</button><button class="gray" onclick="printCollector('life')">আদায়কারী অনুযায়ী প্রিন্ট</button><button class="gray" onclick="printSection('life')">প্রিন্ট</button></div>
+<div class="tablewrap"><table><thead><tr><th>ক্রমিক নং</th><th>নাম</th><th>পিতার নাম</th><th>এলাকার নাম</th><th>দানের পরিমাণ</th><th>আদায়</th><th>বাকি</th><th>স্থিতি</th><th>তারিখ</th><th>আদায়কারী</th><th class="no-print">কাজ</th></tr></thead><tbody id="lifeRows"></tbody><tfoot id="lifeTotals"></tfoot></table></div>
+</section>
+
+<section class="panel" id="bank">
+<h2>ব্যাংকের জমার বিবরণ</h2>
+<div class="formgrid"><input id="bBank" placeholder="ব্যাংক ও শাখার নাম"><input id="bAccount" placeholder="হিসাবের নাম"><input id="bRef" placeholder="লেনদেন/রসিদ নম্বর"><input id="bAmount" type="number" min="0" placeholder="জমার পরিমাণ"><input id="bDate" type="date"></div>
+<div class="actions"><button onclick="saveBank()">ব্যাংক জমা যোগ করুন</button><button class="gray" onclick="printSection('bank')">প্রিন্ট</button></div>
+<div class="tablewrap"><table><thead><tr><th>ক্রমিক নং</th><th>ব্যাংক/শাখা</th><th>হিসাবের নাম</th><th>লেনদেন/রসিদ</th><th>জমার পরিমাণ</th><th>মোট জমা</th><th>তারিখ</th><th class="no-print">কাজ</th></tr></thead><tbody id="bankRows"></tbody><tfoot id="bankTotals"></tfoot></table></div>
+</section>
+
+<section class="panel" id="accounts">
+<h2>বিভিন্ন খাতে আয় ও ব্যয়ের হিসাব</h2>
+<div class="formgrid"><select id="aType"><option value="আয়">আয়</option><option value="ব্যয়">ব্যয়</option></select><input id="aHead" placeholder="খাতের নাম"><input id="aDesc" placeholder="বিবরণ"><input id="aAmount" type="number" min="0" placeholder="টাকার পরিমাণ"><input id="aDate" type="date"><input id="aRef" placeholder="ভাউচার/রসিদ নম্বর"></div>
+<div class="actions"><button onclick="saveAccount()">হিসাব যোগ করুন</button><button class="gray" onclick="printSection('accounts')">প্রিন্ট</button></div>
+<div class="tablewrap"><table><thead><tr><th>ক্রমিক নং</th><th>ধরন</th><th>খাত</th><th>বিবরণ</th><th>টাকার পরিমাণ</th><th>মোট অবশিষ্ট</th><th>তারিখ</th><th>ভাউচার/রসিদ</th><th class="no-print">কাজ</th></tr></thead><tbody id="accountRows"></tbody><tfoot id="accountTotals"></tfoot></table></div>
+</section>
+
+<section class="panel no-print">
+<h2>তথ্য সংরক্ষণ ও ব্যাকআপ</h2>
+<p class="hint">এই সংস্করণে তথ্য এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকবে। নিয়মিত ব্যাকআপ ডাউনলোড করে রাখুন। অন্য ডিভাইস বা সবার সঙ্গে একই তথ্য শেয়ার করতে অনলাইন সার্ভার/ডেটাবেস ও হোস্টিং সংযুক্ত করতে হবে।</p>
+<div class="actions"><button onclick="exportData()">ব্যাকআপ ডাউনলোড</button><button class="gray" onclick="document.getElementById('importFile').click()">ব্যাকআপ পুনরুদ্ধার</button><button class="gold" onclick="printAllSections()">সব হিসাব প্রিন্ট</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div>
+</section>
+<p class="hint">প্রকাশের আগে কমিটির অনুমোদন নিয়ে নাম, অনুদান ও আর্থিক তথ্য যাচাই করুন। ব্যক্তিগত মোবাইল নম্বর বা সংবেদনশীল ব্যাংক তথ্য প্রকাশ না করাই ভালো।</p>
+</main><footer>© বড়াই কান্দি বাজার কেন্দ্রীয় ঈদগাহ</footer>
+<script>
+const AUTH_KEY='barai_eidgah_admin_credentials_v5';
+let authMode='login';
+function refreshLoginText(){
+ let exists=!!localStorage.getItem(AUTH_KEY);
+ authMode=exists?'login':'setup';
+ document.getElementById('loginHelp').textContent=exists?'অ্যাডমিন ইউজার আইডি ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।':'প্রথমবার ব্যবহারের জন্য ইউজার আইডি, পাসওয়ার্ড ও একটি রিকভারি কোড তৈরি করুন। রিকভারি কোড নিরাপদে লিখে রাখুন।';
+ document.getElementById('adminPassword2').style.display=exists?'none':'block';
+ document.getElementById('adminRecovery').style.display=exists?'none':'block';
+ document.getElementById('loginButton').textContent=exists?'লগইন':'অ্যাকাউন্ট তৈরি করুন';
+ document.getElementById('forgotButton').style.display=exists?'block':'none';
+ document.getElementById('adminPassword').placeholder='পাসওয়ার্ড';
+ document.getElementById('adminPassword2').placeholder='পাসওয়ার্ড নিশ্চিত করুন';
+}
+function loginOrSetup(){
+ let u=document.getElementById('adminUser').value.trim(),p=document.getElementById('adminPassword').value;
+ if(!u)return alert('ইউজার আইডি লিখুন');
+ if(!p||p.length<8)return alert('কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন');
+ let saved=null;try{saved=JSON.parse(localStorage.getItem(AUTH_KEY)||'null')}catch(e){}
+ if(authMode==='reset')return resetPassword(u);
+ if(saved){
+  if(u!==saved.username||p!==saved.password)return alert('ইউজার আইডি অথবা পাসওয়ার্ড সঠিক নয়');
+ }else{
+  let p2=document.getElementById('adminPassword2').value, recovery=document.getElementById('adminRecovery').value.trim();
+  if(p!==p2)return alert('দুটি পাসওয়ার্ড মিলছে না');
+  if(recovery.length<6)return alert('কমপক্ষে ৬ অক্ষরের একটি রিকভারি কোড দিন');
+  localStorage.setItem(AUTH_KEY,JSON.stringify({username:u,password:p,recoveryCode:recovery}));
+  alert('অ্যাকাউন্ট তৈরি হয়েছে। রিকভারি কোডটি নিরাপদে সংরক্ষণ করুন।');
+ }
+ document.getElementById('loginScreen').style.display='none';
+}
+function showResetMode(){
+ authMode='reset';
+ document.getElementById('loginHelp').textContent='পাসওয়ার্ড পরিবর্তন করতে আপনার ইউজার আইডি, আগে সেট করা রিকভারি কোড এবং নতুন পাসওয়ার্ড দিন।';
+ document.getElementById('adminPassword').value='';
+ document.getElementById('adminPassword').placeholder='নতুন পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)';
+ document.getElementById('adminPassword2').style.display='block';
+ document.getElementById('adminPassword2').placeholder='নতুন পাসওয়ার্ড নিশ্চিত করুন';
+ document.getElementById('adminPassword2').value='';
+ document.getElementById('adminRecovery').style.display='block';
+ document.getElementById('adminRecovery').placeholder='আপনার রিকভারি কোড';
+ document.getElementById('adminRecovery').value='';
+ document.getElementById('loginButton').textContent='নতুন পাসওয়ার্ড সেট করুন';
+ document.getElementById('forgotButton').textContent='লগইনে ফিরে যান';
+ document.getElementById('forgotButton').onclick=backToLogin;
+}
+function backToLogin(){refreshLoginText();document.getElementById('adminPassword').value='';document.getElementById('adminPassword2').value='';document.getElementById('adminRecovery').value='';document.getElementById('forgotButton').textContent='পাসওয়ার্ড ভুলে গেছেন?';document.getElementById('forgotButton').onclick=showResetMode}
+function resetPassword(username){
+ let saved=null;try{saved=JSON.parse(localStorage.getItem(AUTH_KEY)||'null')}catch(e){}
+ let recovery=document.getElementById('adminRecovery').value.trim();
+ let p2=document.getElementById('adminPassword2').value;
+ if(!saved||username!==saved.username||recovery!==saved.recoveryCode)return alert('ইউজার আইডি অথবা রিকভারি কোড সঠিক নয়');
+ if(document.getElementById('adminPassword').value!==p2)return alert('নতুন পাসওয়ার্ড দুটি মিলছে না');
+ saved.password=document.getElementById('adminPassword').value;
+ localStorage.setItem(AUTH_KEY,JSON.stringify(saved));
+ alert('নতুন পাসওয়ার্ড সেট হয়েছে। এখন নতুন পাসওয়ার্ড দিয়ে লগইন করুন।');
+ backToLogin();
+}
+function logout(){document.getElementById('adminUser').value='';document.getElementById('adminPassword').value='';document.getElementById('adminPassword2').value='';document.getElementById('adminRecovery').value='';document.getElementById('loginScreen').style.display='flex';backToLogin()}
+refreshLoginText();
+const blank={committee:[],advisors:[],land:[],khatib:[],employees:[],general:[],life:[],bank:[],accounts:[]};
+const backupSeed={"committee":[["মোঃ জয়নাল আবেদীন মাস্টার","মৃত ইছুর উদ্দিন","পুড়ার চর","সভাপতি",""],["মোঃ তৈয়ব আলী মেম্বার","","বাতার গ্রাম","সহ সভাপতি",""],["মোঃ আবু তালেব মাস্টার","মৃত আফতাব উদ্দিন","বড়াই কান্দি","সেক্রেটারী","01935633202"],["বীরমুক্তিযোদ্ধা মোঃ নুর হোসেন","মৃত ইসমাইল হোসেন","পুড়ার চর","ক্যাশিয়ার",""],["বীরমুক্তিযোদ্ধা মোঃ ছাইদুর রহমান মাস্টার","মৃত কছের উদ্দিন","বড়াই কান্দি","কার্যকরী সদস্য",""],["মোঃ সফিয়ার রহমান সফি","মৃত আছকার আলী","বাতার গ্রাম","কার্যকরী সদস্য",""],["মোঃ সফিয়ার রহমান মেম্বার","","বাতার গ্রাম","",""],["মোঃ মশারফ হোসেন","মৃত আব্দুল মান্নান মন্ডল","পুড়ার চর","কার্যকরী সদস্য",""],["মোঃ নুরুল হক","মৃত খলিল মিয়া","বড়াই কান্দি বাজার","কার্যকরী সদস্য",""]],"general":[],"life":[["মরহুম মতিয়ার রহমান ইঞ্জিনিয়ার","দানকারী- মর্জিনা রহমান","পুড়ার চর",200000,50000,"2026-11-03"],["মরহুম আলহাজ আব্দুর রউফ মাস্টার","দানকারী- মোঃ নুরে আলম সিদ্দিক","পুড়ার চর",30000,"30000","2026-11-02"],["মরহুমা মেহেন্নাগার নেছা","দানকারী- মোঃ আবুল কালাম আজাদ","পুড়ার চর",30000,"30000","01-11-2026"],["মরহুম আব্দুল আজিজ","দানকারী- মোঃ হেলাল উদ্দিন স্বাধীন","বড়াই কান্দি বাজার ডিসি রোড",30000,"30000","10-1-20225"]],"bank":[],"accounts":[]};
+function mergeData(target,incoming){
+ const merged={};
+ for(const k of Object.keys(blank)){
+  const a=Array.isArray(target?.[k])?target[k]:[];
+  const b=Array.isArray(incoming?.[k])?incoming[k]:[];
+  const seen=new Set(a.map(r=>JSON.stringify(r)));
+  merged[k]=a.slice();
+  for(const r of b){const key=JSON.stringify(r);if(!seen.has(key)){merged[k].push(r);seen.add(key)}}
+ }
+ return merged;
+}
+let db;try{db=JSON.parse(localStorage.getItem('barai_eidgah_data')||'null')||JSON.parse(JSON.stringify(blank))}catch(e){db=JSON.parse(JSON.stringify(blank))}
+db=mergeData(db,backupSeed);
+const money=n=>'৳'+Number(n||0).toLocaleString('bn-BD');
+function persist(){localStorage.setItem('barai_eidgah_data',JSON.stringify(db));render()}
+function val(id){return document.getElementById(id).value.trim()}
+function clear(ids){ids.forEach(id=>document.getElementById(id).value='')}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function rowActions(type,i){return `<button class="gray" onclick="editRow('${type}',${i})">সম্পাদনা</button> <button class="red" onclick="removeRow('${type}',${i})">মুছুন</button>`}
+function readPhoto(file){return new Promise((resolve,reject)=>{if(!file)return resolve('');if(!file.type.startsWith('image/'))return reject(Error('ছবির ফাইল নির্বাচন করুন'));if(file.size>2*1024*1024)return reject(Error('ছবির আকার ২ MB-এর মধ্যে রাখুন'));let rd=new FileReader();rd.onload=()=>resolve(String(rd.result));rd.onerror=reject;rd.readAsDataURL(file)})}
+async function saveCommittee(){let r=[val('cmName'),val('cmFather'),val('cmAddress'),val('cmRole'),val('cmPhone')];if(!r[0])return alert('নাম লিখুন');try{r.push(await readPhoto(document.getElementById('cmPhoto').files[0]));db.committee.push(r);clear(['cmName','cmFather','cmAddress','cmRole','cmPhone']);document.getElementById('cmPhoto').value='';persist()}catch(e){alert(e.message||'ছবি পড়া যায়নি')}}
+function savePerson(type,p){let r=[val(p+'Name'),val(p+'Father'),val(p+'Address'),val(p+'Role'),val(p+'Phone')];if(!r[0])return alert('নাম লিখুন');db[type].push(r);clear([p+'Name',p+'Father',p+'Address',p+'Role',p+'Phone']);persist()}
+function saveLand(){let r=[val('landName'),val('landFather'),val('landAddress'),val('landAmount'),val('landComment')];if(!r[0])return alert('জমি দাতার নাম লিখুন');db.land.push(r);clear(['landName','landFather','landAddress','landAmount','landComment']);persist()}
+async function saveStaff(type){
+ let p=type==='khatib'?'st':'emp',ids=['Name','Father','Address','Phone','Role','JoinDate','Allowance','Paid','Date','Comment'].map(x=>p+x);
+ let allowance=Number(val(p+'Allowance')),paid=Number(val(p+'Paid'));
+ if(!val(p+'Name'))return alert('নাম লিখুন');
+ if(allowance<0||paid<0||paid>allowance)return alert('পরিশোধের পরিমাণ সম্মানি ভাতার বেশি হতে পারবে না');
+ try{
+  let photo=await readPhoto(document.getElementById(p+'Photo').files[0]);
+  db[type].push([val(p+'Name'),val(p+'Father'),val(p+'Address'),val(p+'Phone'),val(p+'Role'),val(p+'JoinDate'),allowance,paid,Math.max(0,allowance-paid),val(p+'Date'),val(p+'Comment'),photo]);
+  clear(ids);document.getElementById(p+'Photo').value='';persist();
+ }catch(e){alert(e.message||'ছবি পড়া যায়নি')}
+}
+function lastCollector(type){let rows=db[type]||[];for(let i=rows.length-1;i>=0;i--){let idx=type==='general'?7:6;if(rows[i][idx])return rows[i][idx]}return ''}
+function fillCollector(type){let id=(type==='general'?'g':'l')+'Collector',el=document.getElementById(id);if(el&&!el.value)el.value=lastCollector(type)}
+function showCollectorSummary(type){const rows=db[type]||[],idx=type==='general'?7:6;const names=[...new Set(rows.map(r=>String(r[idx]||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'bn'));if(!names.length)return alert('এখনো কোনো আদায়কারীর নাম সংরক্ষণ করা হয়নি।');const menu=names.map((n,i)=>(i+1)+'. '+n).join('\n');const choice=prompt('যে আদায়কারীর হিসাব দেখতে চান, তার ক্রমিক নম্বর লিখুন:\n\n'+menu);if(choice===null||!choice.trim())return;const n=Number(choice);if(!Number.isInteger(n)||n<1||n>names.length)return alert('সঠিক ক্রমিক নম্বর দিন।');const collector=names[n-1],matched=rows.filter(r=>String(r[idx]||'').trim()===collector),total=matched.reduce((sum,r)=>sum+Number(r[4]||0),0),people=matched.map((r,i)=>(i+1)+'. '+(r[0]||'নাম নেই')+' — '+money(r[4])).join('\n');alert('আদায়কারী: '+collector+'\nমোট দাতা: '+matched.length.toLocaleString('bn-BD')+' জন\nমোট আদায়: '+money(total)+'\n\nদাতাদের বিবরণ:\n'+people)}
+function saveDonor(type){let p=type==='general'?'g':'l',collector=val(p+'Collector')||lastCollector(type),r=[val(p+'Name'),val(p+'Father'),val(p+'Area'),Number(val(p+'Promise')),Number(val(p+'Paid')),val(p+'Date')];if(type==='general')r.push(val('gAddress'));r.push(collector);if(!r[0])return alert('দাতার নাম লিখুন');if(r[3]<0||r[4]<0||r[4]>r[3])return alert('আদায়ের পরিমাণ দানের পরিমাণের বেশি হতে পারবে না');db[type].push(r);clear([p+'Name',p+'Father',p+'Area',p+'Promise',p+'Paid',p+'Date',...(type==='general'?['gAddress']:[])]);document.getElementById(p+'Collector').value=collector;persist()}
+function saveBank(){let r=[val('bBank'),val('bAccount'),val('bRef'),Number(val('bAmount')),val('bDate')];if(!r[0]||r[3]<=0)return alert('ব্যাংকের নাম ও জমার পরিমাণ দিন');db.bank.push(r);clear(['bBank','bAccount','bRef','bAmount','bDate']);persist()}
+function saveAccount(){let r=[val('aType'),val('aHead'),val('aDesc'),Number(val('aAmount')),val('aDate'),val('aRef')];if(!r[1]||r[3]<=0)return alert('খাত ও সঠিক টাকার পরিমাণ দিন');db.accounts.push(r);clear(['aHead','aDesc','aAmount','aDate','aRef']);persist()}
+function removeRow(t,i){if(confirm('এই তথ্যটি মুছে ফেলতে চান?')){db[t].splice(i,1);persist()}}
+function editRow(t,i){
+ if(t==='khatib'||t==='employees'){
+  let r=db[t][i].slice(),labels=['নাম','পিতার নাম','ঠিকানা','মোবাইল নং','পদবী','যোগদানের তারিখ','সম্মানি ভাতা পরিমাণ','পরিশোধ','তারিখ','মন্তব্য'];
+  let indexes=[0,1,2,3,4,5,6,7,9,10],out=r.slice();
+  for(let j=0;j<indexes.length;j++){let k=indexes[j],v=prompt(labels[j],r[k]??'');if(v===null)return;out[k]=(k===6||k===7)?Number(v):v}
+  if(out[6]<0||out[7]<0||out[7]>out[6])return alert('সম্মানি ভাতা ও পরিশোধের পরিমাণ যাচাই করুন');
+  out[8]=Math.max(0,out[6]-out[7]);db[t][i]=out;persist();return;
+ }
+ let r=db[t][i].slice(),labels=(t==='committee'||t==='advisors')?['নাম','পিতার নাম','ঠিকানা','পদবি','মোবাইল নং']:t==='bank'?['ব্যাংক/শাখা','হিসাবের নাম','লেনদেন/রসিদ','জমার পরিমাণ','তারিখ']:t==='land'?['জমি দাতার নাম','পিতার নাম','ঠিকানা','জমির পরিমাণ','মন্তব্য']:t==='accounts'?['ধরন','খাত','বিবরণ','পরিমাণ','তারিখ','ভাউচার/রসিদ']:['নাম','পিতার নাম','এলাকার নাম','দানের পরিমাণ','আদায়','তারিখ',...(t==='general'?['ঠিকানা','আদায়কারী']:['আদায়কারী'])];if(t==='general'&&r.length<8)r[7]='';if(t==='life'&&r.length<7)r[6]='';let out=[];for(let j=0;j<((t==='committee'||t==='advisors')?5:r.length);j++){let v=prompt(labels[j]||'তথ্য',r[j]??'');if(v===null)return;out.push((j===3&&(t==='general'||t==='life'||t==='bank'||t==='accounts'))?Number(v):v)}if((t==='general'||t==='life')&&(Number(out[4])>Number(out[3])||Number(out[3])<0||Number(out[4])<0))return alert('দানের পরিমাণ ও আদায়ের পরিমাণ যাচাই করুন');if(t==='committee'&&r.length>5)out.push(r[5]);db[t][i]=out;persist()}
+function donorStatus(due,paid){return due<=0?'সম্পূর্ণ আদায়':paid>0?'আংশিক আদায়':'আদায় হয়নি'}
+function renderRows(type,id){
+ let body=document.getElementById(id),rows=db[type];
+ if(type==='general'){
+  let filter=document.getElementById('generalAreaFilter'),selected=filter.value,areas=[...new Set(rows.map(r=>r[2]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'bn'));
+  if(filter.options.length!==areas.length+1||areas.some((a,i)=>filter.options[i+1]?.value!==a)){filter.innerHTML='<option value="">সকল এলাকা</option>'+areas.map(a=>`<option value="${safe(a)}">${safe(a)}</option>`).join('');filter.value=selected}
+  if(selected)rows=rows.filter(r=>r[2]===selected);
+ }
+ body.innerHTML=rows.length?rows.map((r,i)=>{
+  let rowIndex=type==='general'?db.general.indexOf(r):i,cells;
+  if(type==='committee'||type==='advisors')cells=[i+1,...r.slice(0,5),...(type==='committee'?[r[5]?'<img src="'+r[5]+'" alt="ছবি" style="width:48px;height:48px;object-fit:cover;border-radius:50%">':'']:[])];
+   else if(type==='land')cells=[i+1,...r];
+  else if(type==='general'||type==='life'){
+   let due=Math.max(0,Number(r[3])-Number(r[4])),base=type==='general'?[i+1,r[0],r[1],money(r[3]),money(r[4]),money(due)]:[i+1,r[0],r[1],r[2],money(r[3]),money(r[4]),money(due)];
+   if(type==='life')base.push(donorStatus(due,Number(r[4])));else base.push(donorStatus(due,Number(r[4])));
+   if(type==='life'){base.push(r[5]||'');base.push(r[6]||'')}else base.push(r[7]||'');cells=base;
+  }else if(type==='khatib'||type==='employees'){
+   let photo=r[11]?'<img src="'+r[11]+'" alt="ছবি" style="width:48px;height:48px;object-fit:cover">':'';
+   let allowance=Number(r[6]||0),paid=Number(r[7]||0),due=Math.max(0,allowance-paid);
+   cells=[i+1,photo,r[0]||'',r[1]||'',r[2]||'',r[3]||'',r[4]||'',r[5]||'',money(allowance),money(paid),money(due),r[9]||'',r[10]||''];
+  }else if(type==='bank'){
+   let running=rows.slice(0,i+1).reduce((s,item)=>s+Number(item[3]||0),0);
+   cells=[i+1,r[0],r[1],r[2],money(r[3]),money(running),r[4]];
+  }else{
+   let running=rows.slice(0,i+1).reduce((s,item)=>s+(item[0]==='আয়'?Number(item[3]||0):-Number(item[3]||0)),0);
+   cells=[i+1,r[0],r[1],r[2],money(r[3]),money(running),r[4],r[5]];
+  }
+  return `<tr>${cells.map((c,j)=>`<td>${(type==='committee'&&j===6)||((type==='khatib'||type==='employees')&&j===1)?c:safe(c)}</td>`).join('')}<td class="no-print">${rowActions(type,rowIndex)}</td></tr>`
+ }).join(''):`<tr><td colspan="10" class="empty">এখনো কোনো তথ্য যোগ করা হয়নি</td></tr>`;
+ if(type==='khatib'||type==='employees'){
+  let allowance=rows.reduce((s,r)=>s+Number(r[6]||0),0),paid=rows.reduce((s,r)=>s+Number(r[7]||0),0),due=rows.reduce((s,r)=>s+Math.max(0,Number(r[6]||0)-Number(r[7]||0)),0);
+  document.getElementById(type+'Totals').innerHTML=`<tr><td colspan="8">মোট</td><td>${money(allowance)}</td><td>${money(paid)}</td><td>${money(due)}</td><td colspan="2"></td><td class="no-print"></td></tr>`;
+ }
+ if(type==='bank'){
+  let total=rows.reduce((s,r)=>s+Number(r[3]||0),0);
+  document.getElementById('bankTotals').innerHTML=`<tr><td colspan="4">মোট জমা</td><td>${money(total)}</td><td>${money(total)}</td><td></td><td class="no-print"></td></tr>`;
+ }
+ if(type==='accounts'){
+  let income=rows.filter(r=>r[0]==='আয়').reduce((s,r)=>s+Number(r[3]||0),0),expense=rows.filter(r=>r[0]==='ব্যয়').reduce((s,r)=>s+Number(r[3]||0),0);
+  document.getElementById('accountTotals').innerHTML=`<tr><td colspan="4">মোট আয়</td><td>${money(income)}</td><td></td><td></td><td></td><td class="no-print"></td></tr><tr><td colspan="4">মোট ব্যয়</td><td>${money(expense)}</td><td></td><td></td><td></td><td class="no-print"></td></tr><tr><td colspan="4">আয় - ব্যয় (বর্তমান মোট)</td><td></td><td>${money(income-expense)}</td><td></td><td></td><td class="no-print"></td></tr>`;
+ }
+ if(type==='general'||type==='life'){
+  let totalPromise=rows.reduce((s,r)=>s+Number(r[3]||0),0),totalPaid=rows.reduce((s,r)=>s+Number(r[4]||0),0),totalDue=rows.reduce((s,r)=>s+Math.max(0,Number(r[3]||0)-Number(r[4]||0)),0);
+  let span=type==='general'?3:4;
+  document.getElementById(type==='general'?'generalTotals':'lifeTotals').innerHTML=`<tr><td colspan="${span}">মোট</td><td>${money(totalPromise)}</td><td>${money(totalPaid)}</td><td>${money(totalDue)}</td><td>${rows.length.toLocaleString('bn-BD')} জন</td>${type==='life'?'<td></td>':''}<td></td><td class="no-print"></td></tr>`;
+ }
+}
+function render(){
+ renderRows('committee','committeeRows');renderRows('advisors','advisorsRows');renderRows('land','landRows');renderRows('khatib','khatibRows');renderRows('employees','employeesRows');renderRows('general','generalRows');renderRows('life','lifeRows');renderRows('bank','bankRows');renderRows('accounts','accountRows');
+ let sum=(rows,index)=>rows.reduce((s,r)=>s+Number(r[index]||0),0),incomeRows=db.accounts.filter(r=>r[0]==='আয়'),expenseRows=db.accounts.filter(r=>r[0]==='ব্যয়'),income=sum(incomeRows,3),expense=sum(expenseRows,3),generalPaid=sum(db.general,4),lifePaid=sum(db.life,4),generalDue=db.general.reduce((s,r)=>s+Math.max(0,Number(r[3]||0)-Number(r[4]||0)),0),lifeDue=db.life.reduce((s,r)=>s+Math.max(0,Number(r[3]||0)-Number(r[4]||0)),0);
+ document.getElementById('sCommittee').textContent=db.committee.length.toLocaleString('bn-BD');document.getElementById('sAdvisors').textContent=db.advisors.length.toLocaleString('bn-BD');document.getElementById('sLand').textContent=db.land.length.toLocaleString('bn-BD');document.getElementById('sGeneral').textContent=db.general.length.toLocaleString('bn-BD');document.getElementById('sGeneralCollected').textContent=money(generalPaid);document.getElementById('sGeneralDue').textContent=money(generalDue);document.getElementById('sLife').textContent=db.life.length.toLocaleString('bn-BD');document.getElementById('sLifeCollected').textContent=money(lifePaid);document.getElementById('sLifeDue').textContent=money(lifeDue);document.getElementById('sBank').textContent=money(sum(db.bank,3));document.getElementById('sIncome').textContent=money(income);document.getElementById('sExpense').textContent=money(expense);
+ document.getElementById('sPromise').textContent=money(sum([...db.general,...db.life],3));document.getElementById('sCollected').textContent=money(generalPaid+lifePaid);document.getElementById('sDue').textContent=money(Math.max(0,sum([...db.general,...db.life],3)-generalPaid-lifePaid));document.getElementById('sBalance').textContent=money(income-expense);
+}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='barai-kandi-eidgah-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let x=JSON.parse(rd.result);for(let k of Object.keys(blank))if(!Array.isArray(x[k]))throw Error();db=mergeData(db,x);persist();alert('ব্যাকআপের তথ্য যুক্ত করে পুনরুদ্ধার হয়েছে; আগের তথ্য রাখা হয়েছে')}catch(err){alert('ফাইলটি সঠিক ব্যাকআপ নয়')}e.target.value=''};rd.readAsText(f)}
+function openPrintDocument(title,content){let w=window.open('','_blank');if(!w)return alert('প্রিন্ট উইন্ডো খুলতে অনুমতি দিন');w.document.write(`<!doctype html><html lang="bn"><head><meta charset="utf-8"><title>${safe(title)}</title><style>body{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;color:#17372a;padding:18px}h2{text-align:center}table{width:100%;border-collapse:collapse}th,td{border:1px solid #999;padding:7px;font-size:12px;text-align:left}th{background:#edf5ef}.no-print,button{display:none!important}img{max-width:48px;max-height:48px}@page{margin:12mm}</style></head><body><h2>${safe(title)}</h2>${content}</body></html>`);w.document.close();w.focus();setTimeout(()=>{w.print();w.close()},300)}
+function printSection(id){let el=document.getElementById(id);if(!el)return;let clone=el.cloneNode(true);clone.querySelectorAll('.formgrid,.actions,.hint,.no-print,button').forEach(x=>x.remove());clone.querySelectorAll('td.no-print,th.no-print').forEach(x=>x.remove());clone.querySelectorAll('input,select').forEach(x=>x.remove());openPrintDocument('বড়াই কান্দি বাজার কেন্দ্রীয় ঈদগাহ — '+(el.querySelector('h2')?.textContent||id),clone.innerHTML)}
+function printAllSections(){let sections=[...document.querySelectorAll('main > .panel:not(.no-print)')];let html=sections.map((el,i)=>{let clone=el.cloneNode(true);clone.querySelectorAll('.formgrid,.actions,.hint,.no-print,button,input,select').forEach(x=>x.remove());clone.querySelectorAll('td.no-print,th.no-print').forEach(x=>x.remove());return `<section style="${i?'page-break-before:always;':''}">${clone.innerHTML}</section>`}).join('');openPrintDocument('বড়াই কান্দি বাজার কেন্দ্রীয় ঈদগাহ — সকল হিসাব',html)}
+function printCollector(type){const rows=db[type]||[],idx=type==='general'?7:6;const names=[...new Set(rows.map(r=>String(r[idx]||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'bn'));if(!names.length)return alert('আদায়কারীর কোনো তথ্য নেই');const choice=prompt('প্রিন্ট করতে আদায়কারীর নাম/ক্রমিক নম্বর লিখুন:\n\n'+names.map((n,i)=>(i+1)+'. '+n).join('\n'));if(choice===null||!choice.trim())return;let collector=names[Number(choice)-1]||choice.trim();let matched=rows.filter(r=>String(r[idx]||'').trim()===collector);if(!matched.length)return alert('এই আদায়কারীর কোনো তথ্য পাওয়া যায়নি');let html='<table><thead><tr><th>ক্রমিক</th><th>দাতার নাম</th><th>পিতার নাম</th><th>এলাকা</th><th>দানের পরিমাণ</th><th>আদায়</th><th>বাকি</th><th>তারিখ</th><th>আদায়কারী</th></tr></thead><tbody>'+matched.map((r,i)=>`<tr><td>${i+1}</td><td>${safe(r[0])}</td><td>${safe(r[1])}</td><td>${safe(r[2])}</td><td>${money(r[3])}</td><td>${money(r[4])}</td><td>${money(Math.max(0,Number(r[3])-Number(r[4])))}</td><td>${safe(r[5]||'')}</td><td>${safe(r[idx]||'')}</td></tr>`).join('')+'</tbody></table>';openPrintDocument((type==='general'?'সাধারণ':'আজীবন')+' দাতা — আদায়কারী: '+collector,html)}
+render();fillCollector('general');fillCollector('life');
+</script></body></html>
